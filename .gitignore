@@ -1,0 +1,58 @@
+# --- OS и редакторы ---
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# --- IDE ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# --- Dart / Pub ---
+.dart_tool/
+.packages
+.pub/
+.pub-cache/
+pubspec_overrides.yaml
+
+# --- Flutter ---
+.flutter-plugins
+.flutter-plugins-dependencies
+**/doc/api/
+**/ios/Flutter/.last_build_id
+
+# Сборка и артефакты
+build/
+*.symbols
+app.*.map.json
+
+# --- Android ---
+android/.gradle/
+android/captures/
+android/local.properties
+**/android/key.properties
+*.jks
+*.keystore
+
+# --- iOS / macOS ---
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/ServiceDefinitions.json
+**/macos/Flutter/ephemeral/
+
+# --- прочее ---
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+coverage/
