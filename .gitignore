@@ -50,6 +50,9 @@ android/local.properties
 **/ios/ServiceDefinitions.json
 **/macos/Flutter/ephemeral/
 
+# Локальные скрипты (не отслеживать)
+/useful/
+
 # --- прочее ---
 .history
 .svn/

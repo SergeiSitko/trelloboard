@@ -1,3 +1,7 @@
+// Dart: токен и base URL — только через --dart-define (Run Configuration → Additional run args
+// в Android Studio, или flutter run). Ключ: BEARER_TOKEN. Base URL — в BuildConst.
+// См. lib/core/config/build_const.dart и TokenResolver.
+
 plugins {
     id("com.android.application")
     id("kotlin-android")

@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "kanbanboard",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": [
+        "--dart-define=BEARER_TOKEN=ЗАМЕНИТЕ_НА_СВОЙ_ТОКЕН"
+      ]
+    }
+  ]
+}
