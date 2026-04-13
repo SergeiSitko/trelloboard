@@ -6,5 +6,5 @@ abstract class TaskRepository {
 
   Future<TaskEntity> updateTaskName(int indicatorToMoId, String newName);
 
-  Future<void> persistKanbanRows(List<TaskEntity> rows);
+  Future<void> changeTaskOrder(List<TaskEntity> rows);
 }

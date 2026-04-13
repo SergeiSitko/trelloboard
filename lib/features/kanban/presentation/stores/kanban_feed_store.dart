@@ -56,16 +56,25 @@ abstract class _KanbanFeedStore extends BaseStore with Store {
 
   @action
   Future<void> updateTaskName(int indicatorToMoId, String newName) async {
-    final current = board;
-    if (current == null) return;
     final name = newName.trim();
     if (name.isEmpty) return;
+    final previous = board;
+    if (previous == null) return;
+    board = _boardUiMapper.renameCard(previous, indicatorToMoId, name);
+    unawaited(_syncTaskNameWithServer(indicatorToMoId, name));
+  }
+
+  Future<void> _syncTaskNameWithServer(int indicatorToMoId, String name) async {
     try {
       await _updateTaskName(indicatorToMoId, name);
-      board = _boardUiMapper.renameCard(current, indicatorToMoId, name);
     } on Exception catch (e) {
       showSnackBar(
         message: kanbanLoadFailureMessage(e),
+        type: SnackBarType.error,
+      );
+    } catch (e) {
+      showSnackBar(
+        message: kanbanLoadFailureMessage(Exception('$e')),
         type: SnackBarType.error,
       );
     }

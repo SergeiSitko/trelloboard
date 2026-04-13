@@ -247,44 +247,31 @@ class _KanbanTaskCardState extends State<_KanbanTaskCard> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 40),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(child: Text(card.name, style: theme.textTheme.bodyLarge)),
-                    if (showEditOnHover)
-                      AnimatedOpacity(
-                        opacity: _hover ? 1 : 0,
-                        duration: const Duration(milliseconds: 120),
-                        curve: Curves.easeOut,
-                        child: IgnorePointer(
-                          ignoring: !_hover,
-                          child: IconButton(
-                            tooltip: 'Редактировать',
-                            padding: EdgeInsets.zero,
-                            visualDensity: VisualDensity.compact,
-                            constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-                            icon: Icon(
-                              Icons.edit_outlined,
-                              size: 20,
-                              color: theme.colorScheme.primary,
-                            ),
-                            onPressed: widget.onEdit,
-                          ),
+                Expanded(child: Text(card.name, style: theme.textTheme.bodyLarge)),
+                if (showEditOnHover)
+                  AnimatedOpacity(
+                    opacity: _hover ? 1 : 0,
+                    duration: const Duration(milliseconds: 120),
+                    curve: Curves.easeOut,
+                    child: IgnorePointer(
+                      ignoring: !_hover,
+                      child: IconButton(
+                        tooltip: 'Редактировать',
+                        padding: EdgeInsets.zero,
+                        visualDensity: VisualDensity.compact,
+                        constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                        icon: Icon(
+                          Icons.edit_outlined,
+                          size: 20,
+                          color: theme.colorScheme.primary,
                         ),
+                        onPressed: widget.onEdit,
                       ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'Порядок: ${card.order}',
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                    ),
                   ),
-                ),
               ],
             ),
           ),
@@ -390,11 +377,11 @@ class _EditTaskNameDialogContentState extends State<_EditTaskNameDialogContent> 
           child: const Text('Отмена'),
         ),
         FilledButton(
-          onPressed: () async {
+          onPressed: () {
             final name = _controller.text.trim();
             if (name.isEmpty) return;
-            widget.onSave(name);
             Navigator.of(context).pop();
+            unawaited(widget.onSave(name));
           },
           child: const Text('Сохранить'),
         ),

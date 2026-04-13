@@ -6,5 +6,5 @@ class ChangeTaskOrderUseCase {
 
   final TaskRepository _repository;
 
-  Future<void> call(List<TaskEntity> rows) => _repository.persistKanbanRows(rows);
+  Future<void> call(List<TaskEntity> rows) => _repository.changeTaskOrder(rows);
 }
