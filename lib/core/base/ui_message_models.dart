@@ -1,23 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-// Модель для тостов
-class ToastMessage {
-  final String message;
-  final ToastType type;
-  final Duration duration;
-  final String? actionLabel;
-  final VoidCallback? onAction;
+part 'ui_message_models.freezed.dart';
 
-  const ToastMessage({
-    required this.message,
-    this.type = ToastType.info,
-    this.duration = const Duration(seconds: 3),
-    this.actionLabel,
-    this.onAction,
-  });
+@freezed
+class ToastMessage with _$ToastMessage {
+  const factory ToastMessage({
+    required String message,
+    @Default(ToastType.info) ToastType type,
+    @Default(Duration(seconds: 3)) Duration duration,
+    String? actionLabel,
+    VoidCallback? onAction,
+  }) = _ToastMessage;
 }
 
-// Типы тостов
 enum ToastType {
   success,
   error,
@@ -25,24 +21,17 @@ enum ToastType {
   info,
 }
 
-// Модель для SnackBar
-class SnackBarData {
-  final String message;
-  final SnackBarType type;
-  final Duration duration;
-  final String? actionLabel;
-  final VoidCallback? onAction;
-
-  const SnackBarData({
-    required this.message,
-    this.type = SnackBarType.info,
-    this.duration = const Duration(seconds: 4),
-    this.actionLabel,
-    this.onAction,
-  });
+@freezed
+class SnackBarData with _$SnackBarData {
+  const factory SnackBarData({
+    required String message,
+    @Default(SnackBarType.info) SnackBarType type,
+    @Default(Duration(seconds: 4)) Duration duration,
+    String? actionLabel,
+    VoidCallback? onAction,
+  }) = _SnackBarData;
 }
 
-// Типы SnackBar
 enum SnackBarType {
   success,
   error,
@@ -50,34 +39,23 @@ enum SnackBarType {
   info,
 }
 
-// Модель для диалогов
-class DialogData {
-  final String title;
-  final String message;
-  final List<DialogAction> actions;
-  final bool barrierDismissible;
-  final Widget? content;
-
-  const DialogData({
-    required this.title,
-    required this.message,
-    this.actions = const [],
-    this.barrierDismissible = true,
-    this.content,
-  });
+@freezed
+class DialogData with _$DialogData {
+  const factory DialogData({
+    required String title,
+    required String message,
+    @Default(<DialogAction>[]) List<DialogAction> actions,
+    @Default(true) bool barrierDismissible,
+    Widget? content,
+  }) = _DialogData;
 }
 
-// Действие в диалоге
-class DialogAction {
-  final String label;
-  final VoidCallback? onPressed;
-  final bool isDestructive;
-  final bool isPrimary;
-
-  const DialogAction({
-    required this.label,
-    this.onPressed,
-    this.isDestructive = false,
-    this.isPrimary = false,
-  });
+@freezed
+class DialogAction with _$DialogAction {
+  const factory DialogAction({
+    required String label,
+    VoidCallback? onPressed,
+    @Default(false) bool isDestructive,
+    @Default(false) bool isPrimary,
+  }) = _DialogAction;
 }

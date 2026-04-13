@@ -7,42 +7,6 @@ import 'package:kanbanboard/core/base/base_store.dart';
 import 'package:kanbanboard/core/base/ui_effect.dart';
 import 'package:kanbanboard/core/base/ui_message_models.dart';
 
-/// Базовый класс для всех страниц, которые используют store с UI сообщениями
-///
-/// Автоматически предоставляет:
-/// - StreamBuilder для тостов
-/// - StreamBuilder для SnackBar
-/// - StreamBuilder для диалогов
-/// - Подписку на [BaseStore.uiEffectStream] → [onUiEffect] (после кадра, с проверкой [mounted])
-/// - Прямой доступ к store через getter
-///
-/// Использование:
-/// ```dart
-/// class MyPage extends StatefulWidget {
-///   @override
-///   State<MyPage> createState() => _MyPageState();
-/// }
-///
-/// class _MyPageState extends BasePageState<MyPage, MyStore> {
-///   @override
-///   MyStore createStore() => MyStore();
-///
-///   @override
-///   Widget buildPage(BuildContext context) {
-///     return Scaffold(
-///       body: Column(
-///         children: [
-///           Text('Ваш контент'),
-///           ElevatedButton(
-///             onPressed: () => store.showToastByType('Привет!', ToastType.success),
-///             child: Text('Показать тост'),
-///           ),
-///         ],
-///       ),
-///     );
-///   }
-/// }
-/// ```
 abstract class BasePageState<T extends StatefulWidget, S extends BaseStore> extends State<T> {
   late final S store;
   StreamSubscription<UiEffect>? _uiEffectSubscription;
@@ -61,7 +25,6 @@ abstract class BasePageState<T extends StatefulWidget, S extends BaseStore> exte
     });
   }
 
-  /// Одноразовые эффекты из стора (модалки, навигация). Переопределите в странице; можно `await`.
   Future<void> onUiEffect(UiEffect effect) async {}
 
   @override
@@ -70,10 +33,8 @@ abstract class BasePageState<T extends StatefulWidget, S extends BaseStore> exte
     super.dispose();
   }
 
-  /// Переопределите этот метод для создания store
   S createStore();
 
-  /// SnackBar через общий поток UI ([store.snackBarStream]); удобная обёртка над [BaseStore.showSnackBar].
   void showSnackBar({
     required String message,
     SnackBarType type = SnackBarType.info,
@@ -90,7 +51,6 @@ abstract class BasePageState<T extends StatefulWidget, S extends BaseStore> exte
     );
   }
 
-  /// Переопределите этот метод вместо build
   Widget buildPage(BuildContext context);
 
   @override
@@ -98,7 +58,6 @@ abstract class BasePageState<T extends StatefulWidget, S extends BaseStore> exte
     return buildWithUIMessages(context, buildPage(context));
   }
 
-  /// Оборачивает основной контент в UI сообщения
   Widget buildWithUIMessages(BuildContext context, Widget child) {
     return Stack(
       children: [
@@ -108,10 +67,8 @@ abstract class BasePageState<T extends StatefulWidget, S extends BaseStore> exte
     );
   }
 
-  /// Строит UI сообщения (диалоги, тосты, SnackBar)
   List<Widget> buildUIMessages() {
     return [
-      // Диалоги (поверх всего)
       StreamBuilder<DialogData?>(
         stream: store.dialogStream,
         builder: (context, snapshot) {
@@ -122,7 +79,6 @@ abstract class BasePageState<T extends StatefulWidget, S extends BaseStore> exte
         },
       ),
 
-      // Тосты через стандартный API
       StreamBuilder<ToastMessage>(
         stream: store.toastStream,
         builder: (context, snapshot) {
@@ -135,7 +91,6 @@ abstract class BasePageState<T extends StatefulWidget, S extends BaseStore> exte
         },
       ),
 
-      // SnackBar через стандартный API
       StreamBuilder<SnackBarData>(
         stream: store.snackBarStream,
         builder: (context, snapshot) {
@@ -188,9 +143,7 @@ abstract class BasePageState<T extends StatefulWidget, S extends BaseStore> exte
                         padding: const EdgeInsets.only(left: 8),
                         child: TextButton(
                           onPressed: () {
-                            // Выполняем действие
                             action.onPressed?.call();
-                            // Закрываем диалог
                             store.hideDialog();
                           },
                           style: TextButton.styleFrom(
@@ -234,7 +187,6 @@ abstract class BasePageState<T extends StatefulWidget, S extends BaseStore> exte
     SnackBarData snackBarData,
   ) {
     final scheme = Theme.of(context).colorScheme;
-    // M3: контейнер поверх [surface], чтобы не сливался с фоном экрана (см. surfaceContainer*).
     final backgroundColor = scheme.surfaceContainerHigh;
     final foregroundColor = scheme.onSurface;
     final iconColor = scheme.primary;
@@ -282,7 +234,6 @@ abstract class BasePageState<T extends StatefulWidget, S extends BaseStore> exte
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
 
-  /// Для страниц с вторым [BaseStore]: показать SnackBar из его [BaseStore.snackBarStream] в [StreamBuilder].
   void presentSnackBarData(BuildContext context, SnackBarData data) {
     if (!mounted) return;
     _showSnackBar(context, data);

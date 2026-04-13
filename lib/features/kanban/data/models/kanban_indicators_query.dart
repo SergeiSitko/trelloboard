@@ -1,19 +1,24 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
 import 'package:kanbanboard/features/kanban/data/constants/indicators_request_field_names.dart';
 
-/// Параметры form-data для `get_mo_indicators` (data layer, не domain).
-class KanbanIndicatorsQuery {
-  const KanbanIndicatorsQuery({
-    required this.periodStart,
-    required this.periodEnd,
-    required this.periodKey,
-    required this.requestedMoId,
-    required this.behaviourKey,
-    required this.withResult,
-    required this.responseFields,
-    required this.authUserId,
-  });
+part 'kanban_indicators_query.freezed.dart';
 
-  /// Значения из тестового задания KPI-DRIVE (dev).
+@freezed
+class KanbanIndicatorsQuery with _$KanbanIndicatorsQuery {
+  const factory KanbanIndicatorsQuery({
+    required String periodStart,
+    required String periodEnd,
+    required String periodKey,
+    required int requestedMoId,
+    required String behaviourKey,
+    required bool withResult,
+    required String responseFields,
+    required int authUserId,
+  }) = _KanbanIndicatorsQuery;
+
+  const KanbanIndicatorsQuery._();
+
   static const KanbanIndicatorsQuery assignmentDefault = KanbanIndicatorsQuery(
     periodStart: '2026-04-01',
     periodEnd: '2026-04-30',
@@ -24,15 +29,6 @@ class KanbanIndicatorsQuery {
     responseFields: 'name,indicator_to_mo_id,parent_id,order',
     authUserId: 40,
   );
-
-  final String periodStart;
-  final String periodEnd;
-  final String periodKey;
-  final int requestedMoId;
-  final String behaviourKey;
-  final bool withResult;
-  final String responseFields;
-  final int authUserId;
 
   String get cacheKey => [
         'v1',

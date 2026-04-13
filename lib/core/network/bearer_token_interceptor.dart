@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 
-/// Подставляет `Authorization: Bearer …` на каждый запрос.
 class BearerTokenInterceptor extends Interceptor {
   BearerTokenInterceptor({
     required String Function() tokenGetter,

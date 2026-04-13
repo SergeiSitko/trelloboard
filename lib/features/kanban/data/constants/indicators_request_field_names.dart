@@ -1,4 +1,3 @@
-/// Имена полей form-data для `get_mo_indicators` (контракт API).
 abstract final class IndicatorsRequestFieldNames {
   static const periodStart = 'period_start';
   static const periodEnd = 'period_end';
@@ -8,4 +7,8 @@ abstract final class IndicatorsRequestFieldNames {
   static const withResult = 'with_result';
   static const responseFields = 'response_fields';
   static const authUserId = 'auth_user_id';
+
+  static const indicatorToMoId = 'indicator_to_mo_id';
+  static const fieldName = 'field_name';
+  static const fieldValue = 'field_value';
 }

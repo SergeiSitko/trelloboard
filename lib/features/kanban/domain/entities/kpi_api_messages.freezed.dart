@@ -16,39 +16,42 @@ final _privateConstructorUsedError = UnsupportedError(
 );
 
 /// @nodoc
-mixin _$KpiApiMessages {
+mixin _$KpiApiMessagesEntity {
   String? get error => throw _privateConstructorUsedError;
   String? get warning => throw _privateConstructorUsedError;
   String? get info => throw _privateConstructorUsedError;
 
-  /// Create a copy of KpiApiMessages
+  /// Create a copy of KpiApiMessagesEntity
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $KpiApiMessagesCopyWith<KpiApiMessages> get copyWith =>
+  $KpiApiMessagesEntityCopyWith<KpiApiMessagesEntity> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $KpiApiMessagesCopyWith<$Res> {
-  factory $KpiApiMessagesCopyWith(
-    KpiApiMessages value,
-    $Res Function(KpiApiMessages) then,
-  ) = _$KpiApiMessagesCopyWithImpl<$Res, KpiApiMessages>;
+abstract class $KpiApiMessagesEntityCopyWith<$Res> {
+  factory $KpiApiMessagesEntityCopyWith(
+    KpiApiMessagesEntity value,
+    $Res Function(KpiApiMessagesEntity) then,
+  ) = _$KpiApiMessagesEntityCopyWithImpl<$Res, KpiApiMessagesEntity>;
   @useResult
   $Res call({String? error, String? warning, String? info});
 }
 
 /// @nodoc
-class _$KpiApiMessagesCopyWithImpl<$Res, $Val extends KpiApiMessages>
-    implements $KpiApiMessagesCopyWith<$Res> {
-  _$KpiApiMessagesCopyWithImpl(this._value, this._then);
+class _$KpiApiMessagesEntityCopyWithImpl<
+  $Res,
+  $Val extends KpiApiMessagesEntity
+>
+    implements $KpiApiMessagesEntityCopyWith<$Res> {
+  _$KpiApiMessagesEntityCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of KpiApiMessages
+  /// Create a copy of KpiApiMessagesEntity
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -81,27 +84,27 @@ class _$KpiApiMessagesCopyWithImpl<$Res, $Val extends KpiApiMessages>
 }
 
 /// @nodoc
-abstract class _$$KpiApiMessagesImplCopyWith<$Res>
-    implements $KpiApiMessagesCopyWith<$Res> {
-  factory _$$KpiApiMessagesImplCopyWith(
-    _$KpiApiMessagesImpl value,
-    $Res Function(_$KpiApiMessagesImpl) then,
-  ) = __$$KpiApiMessagesImplCopyWithImpl<$Res>;
+abstract class _$$KpiApiMessagesEntityImplCopyWith<$Res>
+    implements $KpiApiMessagesEntityCopyWith<$Res> {
+  factory _$$KpiApiMessagesEntityImplCopyWith(
+    _$KpiApiMessagesEntityImpl value,
+    $Res Function(_$KpiApiMessagesEntityImpl) then,
+  ) = __$$KpiApiMessagesEntityImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({String? error, String? warning, String? info});
 }
 
 /// @nodoc
-class __$$KpiApiMessagesImplCopyWithImpl<$Res>
-    extends _$KpiApiMessagesCopyWithImpl<$Res, _$KpiApiMessagesImpl>
-    implements _$$KpiApiMessagesImplCopyWith<$Res> {
-  __$$KpiApiMessagesImplCopyWithImpl(
-    _$KpiApiMessagesImpl _value,
-    $Res Function(_$KpiApiMessagesImpl) _then,
+class __$$KpiApiMessagesEntityImplCopyWithImpl<$Res>
+    extends _$KpiApiMessagesEntityCopyWithImpl<$Res, _$KpiApiMessagesEntityImpl>
+    implements _$$KpiApiMessagesEntityImplCopyWith<$Res> {
+  __$$KpiApiMessagesEntityImplCopyWithImpl(
+    _$KpiApiMessagesEntityImpl _value,
+    $Res Function(_$KpiApiMessagesEntityImpl) _then,
   ) : super(_value, _then);
 
-  /// Create a copy of KpiApiMessages
+  /// Create a copy of KpiApiMessagesEntity
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -111,7 +114,7 @@ class __$$KpiApiMessagesImplCopyWithImpl<$Res>
     Object? info = freezed,
   }) {
     return _then(
-      _$KpiApiMessagesImpl(
+      _$KpiApiMessagesEntityImpl(
         error:
             freezed == error
                 ? _value.error
@@ -134,8 +137,8 @@ class __$$KpiApiMessagesImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$KpiApiMessagesImpl implements _KpiApiMessages {
-  const _$KpiApiMessagesImpl({this.error, this.warning, this.info});
+class _$KpiApiMessagesEntityImpl implements _KpiApiMessagesEntity {
+  const _$KpiApiMessagesEntityImpl({this.error, this.warning, this.info});
 
   @override
   final String? error;
@@ -146,14 +149,14 @@ class _$KpiApiMessagesImpl implements _KpiApiMessages {
 
   @override
   String toString() {
-    return 'KpiApiMessages(error: $error, warning: $warning, info: $info)';
+    return 'KpiApiMessagesEntity(error: $error, warning: $warning, info: $info)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$KpiApiMessagesImpl &&
+            other is _$KpiApiMessagesEntityImpl &&
             (identical(other.error, error) || other.error == error) &&
             (identical(other.warning, warning) || other.warning == warning) &&
             (identical(other.info, info) || other.info == info));
@@ -162,24 +165,25 @@ class _$KpiApiMessagesImpl implements _KpiApiMessages {
   @override
   int get hashCode => Object.hash(runtimeType, error, warning, info);
 
-  /// Create a copy of KpiApiMessages
+  /// Create a copy of KpiApiMessagesEntity
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$KpiApiMessagesImplCopyWith<_$KpiApiMessagesImpl> get copyWith =>
-      __$$KpiApiMessagesImplCopyWithImpl<_$KpiApiMessagesImpl>(
+  _$$KpiApiMessagesEntityImplCopyWith<_$KpiApiMessagesEntityImpl>
+  get copyWith =>
+      __$$KpiApiMessagesEntityImplCopyWithImpl<_$KpiApiMessagesEntityImpl>(
         this,
         _$identity,
       );
 }
 
-abstract class _KpiApiMessages implements KpiApiMessages {
-  const factory _KpiApiMessages({
+abstract class _KpiApiMessagesEntity implements KpiApiMessagesEntity {
+  const factory _KpiApiMessagesEntity({
     final String? error,
     final String? warning,
     final String? info,
-  }) = _$KpiApiMessagesImpl;
+  }) = _$KpiApiMessagesEntityImpl;
 
   @override
   String? get error;
@@ -188,10 +192,10 @@ abstract class _KpiApiMessages implements KpiApiMessages {
   @override
   String? get info;
 
-  /// Create a copy of KpiApiMessages
+  /// Create a copy of KpiApiMessagesEntity
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$KpiApiMessagesImplCopyWith<_$KpiApiMessagesImpl> get copyWith =>
-      throw _privateConstructorUsedError;
+  _$$KpiApiMessagesEntityImplCopyWith<_$KpiApiMessagesEntityImpl>
+  get copyWith => throw _privateConstructorUsedError;
 }

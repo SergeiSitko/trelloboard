@@ -16,38 +16,38 @@ final _privateConstructorUsedError = UnsupportedError(
 );
 
 /// @nodoc
-mixin _$KanbanColumn {
+mixin _$KanbanColumnEntity {
   int get parentId => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
 
-  /// Create a copy of KanbanColumn
+  /// Create a copy of KanbanColumnEntity
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $KanbanColumnCopyWith<KanbanColumn> get copyWith =>
+  $KanbanColumnEntityCopyWith<KanbanColumnEntity> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $KanbanColumnCopyWith<$Res> {
-  factory $KanbanColumnCopyWith(
-    KanbanColumn value,
-    $Res Function(KanbanColumn) then,
-  ) = _$KanbanColumnCopyWithImpl<$Res, KanbanColumn>;
+abstract class $KanbanColumnEntityCopyWith<$Res> {
+  factory $KanbanColumnEntityCopyWith(
+    KanbanColumnEntity value,
+    $Res Function(KanbanColumnEntity) then,
+  ) = _$KanbanColumnEntityCopyWithImpl<$Res, KanbanColumnEntity>;
   @useResult
   $Res call({int parentId, String name});
 }
 
 /// @nodoc
-class _$KanbanColumnCopyWithImpl<$Res, $Val extends KanbanColumn>
-    implements $KanbanColumnCopyWith<$Res> {
-  _$KanbanColumnCopyWithImpl(this._value, this._then);
+class _$KanbanColumnEntityCopyWithImpl<$Res, $Val extends KanbanColumnEntity>
+    implements $KanbanColumnEntityCopyWith<$Res> {
+  _$KanbanColumnEntityCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of KanbanColumn
+  /// Create a copy of KanbanColumnEntity
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -71,33 +71,33 @@ class _$KanbanColumnCopyWithImpl<$Res, $Val extends KanbanColumn>
 }
 
 /// @nodoc
-abstract class _$$KanbanColumnImplCopyWith<$Res>
-    implements $KanbanColumnCopyWith<$Res> {
-  factory _$$KanbanColumnImplCopyWith(
-    _$KanbanColumnImpl value,
-    $Res Function(_$KanbanColumnImpl) then,
-  ) = __$$KanbanColumnImplCopyWithImpl<$Res>;
+abstract class _$$KanbanColumnEntityImplCopyWith<$Res>
+    implements $KanbanColumnEntityCopyWith<$Res> {
+  factory _$$KanbanColumnEntityImplCopyWith(
+    _$KanbanColumnEntityImpl value,
+    $Res Function(_$KanbanColumnEntityImpl) then,
+  ) = __$$KanbanColumnEntityImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({int parentId, String name});
 }
 
 /// @nodoc
-class __$$KanbanColumnImplCopyWithImpl<$Res>
-    extends _$KanbanColumnCopyWithImpl<$Res, _$KanbanColumnImpl>
-    implements _$$KanbanColumnImplCopyWith<$Res> {
-  __$$KanbanColumnImplCopyWithImpl(
-    _$KanbanColumnImpl _value,
-    $Res Function(_$KanbanColumnImpl) _then,
+class __$$KanbanColumnEntityImplCopyWithImpl<$Res>
+    extends _$KanbanColumnEntityCopyWithImpl<$Res, _$KanbanColumnEntityImpl>
+    implements _$$KanbanColumnEntityImplCopyWith<$Res> {
+  __$$KanbanColumnEntityImplCopyWithImpl(
+    _$KanbanColumnEntityImpl _value,
+    $Res Function(_$KanbanColumnEntityImpl) _then,
   ) : super(_value, _then);
 
-  /// Create a copy of KanbanColumn
+  /// Create a copy of KanbanColumnEntity
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({Object? parentId = null, Object? name = null}) {
     return _then(
-      _$KanbanColumnImpl(
+      _$KanbanColumnEntityImpl(
         parentId:
             null == parentId
                 ? _value.parentId
@@ -115,8 +115,8 @@ class __$$KanbanColumnImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$KanbanColumnImpl implements _KanbanColumn {
-  const _$KanbanColumnImpl({required this.parentId, required this.name});
+class _$KanbanColumnEntityImpl implements _KanbanColumnEntity {
+  const _$KanbanColumnEntityImpl({required this.parentId, required this.name});
 
   @override
   final int parentId;
@@ -125,14 +125,14 @@ class _$KanbanColumnImpl implements _KanbanColumn {
 
   @override
   String toString() {
-    return 'KanbanColumn(parentId: $parentId, name: $name)';
+    return 'KanbanColumnEntity(parentId: $parentId, name: $name)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$KanbanColumnImpl &&
+            other is _$KanbanColumnEntityImpl &&
             (identical(other.parentId, parentId) ||
                 other.parentId == parentId) &&
             (identical(other.name, name) || other.name == name));
@@ -141,30 +141,33 @@ class _$KanbanColumnImpl implements _KanbanColumn {
   @override
   int get hashCode => Object.hash(runtimeType, parentId, name);
 
-  /// Create a copy of KanbanColumn
+  /// Create a copy of KanbanColumnEntity
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$KanbanColumnImplCopyWith<_$KanbanColumnImpl> get copyWith =>
-      __$$KanbanColumnImplCopyWithImpl<_$KanbanColumnImpl>(this, _$identity);
+  _$$KanbanColumnEntityImplCopyWith<_$KanbanColumnEntityImpl> get copyWith =>
+      __$$KanbanColumnEntityImplCopyWithImpl<_$KanbanColumnEntityImpl>(
+        this,
+        _$identity,
+      );
 }
 
-abstract class _KanbanColumn implements KanbanColumn {
-  const factory _KanbanColumn({
+abstract class _KanbanColumnEntity implements KanbanColumnEntity {
+  const factory _KanbanColumnEntity({
     required final int parentId,
     required final String name,
-  }) = _$KanbanColumnImpl;
+  }) = _$KanbanColumnEntityImpl;
 
   @override
   int get parentId;
   @override
   String get name;
 
-  /// Create a copy of KanbanColumn
+  /// Create a copy of KanbanColumnEntity
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$KanbanColumnImplCopyWith<_$KanbanColumnImpl> get copyWith =>
+  _$$KanbanColumnEntityImplCopyWith<_$KanbanColumnEntityImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

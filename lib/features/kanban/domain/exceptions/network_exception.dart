@@ -1,4 +1,7 @@
-/// Сбой сети на уровне домена — без текстов для UI (их задаёт presentation).
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'network_exception.freezed.dart';
+
 enum NetworkFailureKind {
   httpError,
   timeout,
@@ -6,14 +9,14 @@ enum NetworkFailureKind {
   unknown,
 }
 
-class NetworkException implements Exception {
-  const NetworkException({
-    required this.kind,
-    this.statusCode,
-  });
+@freezed
+class NetworkException with _$NetworkException implements Exception {
+  const factory NetworkException({
+    required NetworkFailureKind kind,
+    int? statusCode,
+  }) = _NetworkException;
 
-  final NetworkFailureKind kind;
-  final int? statusCode;
+  const NetworkException._();
 
   @override
   String toString() => 'NetworkException($kind, statusCode: $statusCode)';

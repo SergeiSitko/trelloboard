@@ -16,51 +16,51 @@ final _privateConstructorUsedError = UnsupportedError(
 );
 
 /// @nodoc
-mixin _$KanbanPage {
-  KpiApiMessages get apiMessages => throw _privateConstructorUsedError;
-  List<Task> get rows => throw _privateConstructorUsedError;
+mixin _$KanbanPageEntity {
+  KpiApiMessagesEntity get apiMessages => throw _privateConstructorUsedError;
+  List<TaskEntity> get rows => throw _privateConstructorUsedError;
   int? get page => throw _privateConstructorUsedError;
   int? get pagesCount => throw _privateConstructorUsedError;
   int? get rowsCount => throw _privateConstructorUsedError;
   int? get rowsTotalCount => throw _privateConstructorUsedError;
 
-  /// Create a copy of KanbanPage
+  /// Create a copy of KanbanPageEntity
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $KanbanPageCopyWith<KanbanPage> get copyWith =>
+  $KanbanPageEntityCopyWith<KanbanPageEntity> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $KanbanPageCopyWith<$Res> {
-  factory $KanbanPageCopyWith(
-    KanbanPage value,
-    $Res Function(KanbanPage) then,
-  ) = _$KanbanPageCopyWithImpl<$Res, KanbanPage>;
+abstract class $KanbanPageEntityCopyWith<$Res> {
+  factory $KanbanPageEntityCopyWith(
+    KanbanPageEntity value,
+    $Res Function(KanbanPageEntity) then,
+  ) = _$KanbanPageEntityCopyWithImpl<$Res, KanbanPageEntity>;
   @useResult
   $Res call({
-    KpiApiMessages apiMessages,
-    List<Task> rows,
+    KpiApiMessagesEntity apiMessages,
+    List<TaskEntity> rows,
     int? page,
     int? pagesCount,
     int? rowsCount,
     int? rowsTotalCount,
   });
 
-  $KpiApiMessagesCopyWith<$Res> get apiMessages;
+  $KpiApiMessagesEntityCopyWith<$Res> get apiMessages;
 }
 
 /// @nodoc
-class _$KanbanPageCopyWithImpl<$Res, $Val extends KanbanPage>
-    implements $KanbanPageCopyWith<$Res> {
-  _$KanbanPageCopyWithImpl(this._value, this._then);
+class _$KanbanPageEntityCopyWithImpl<$Res, $Val extends KanbanPageEntity>
+    implements $KanbanPageEntityCopyWith<$Res> {
+  _$KanbanPageEntityCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of KanbanPage
+  /// Create a copy of KanbanPageEntity
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -78,12 +78,12 @@ class _$KanbanPageCopyWithImpl<$Res, $Val extends KanbanPage>
                 null == apiMessages
                     ? _value.apiMessages
                     : apiMessages // ignore: cast_nullable_to_non_nullable
-                        as KpiApiMessages,
+                        as KpiApiMessagesEntity,
             rows:
                 null == rows
                     ? _value.rows
                     : rows // ignore: cast_nullable_to_non_nullable
-                        as List<Task>,
+                        as List<TaskEntity>,
             page:
                 freezed == page
                     ? _value.page
@@ -109,29 +109,29 @@ class _$KanbanPageCopyWithImpl<$Res, $Val extends KanbanPage>
     );
   }
 
-  /// Create a copy of KanbanPage
+  /// Create a copy of KanbanPageEntity
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
-  $KpiApiMessagesCopyWith<$Res> get apiMessages {
-    return $KpiApiMessagesCopyWith<$Res>(_value.apiMessages, (value) {
+  $KpiApiMessagesEntityCopyWith<$Res> get apiMessages {
+    return $KpiApiMessagesEntityCopyWith<$Res>(_value.apiMessages, (value) {
       return _then(_value.copyWith(apiMessages: value) as $Val);
     });
   }
 }
 
 /// @nodoc
-abstract class _$$KanbanPageImplCopyWith<$Res>
-    implements $KanbanPageCopyWith<$Res> {
-  factory _$$KanbanPageImplCopyWith(
-    _$KanbanPageImpl value,
-    $Res Function(_$KanbanPageImpl) then,
-  ) = __$$KanbanPageImplCopyWithImpl<$Res>;
+abstract class _$$KanbanPageEntityImplCopyWith<$Res>
+    implements $KanbanPageEntityCopyWith<$Res> {
+  factory _$$KanbanPageEntityImplCopyWith(
+    _$KanbanPageEntityImpl value,
+    $Res Function(_$KanbanPageEntityImpl) then,
+  ) = __$$KanbanPageEntityImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({
-    KpiApiMessages apiMessages,
-    List<Task> rows,
+    KpiApiMessagesEntity apiMessages,
+    List<TaskEntity> rows,
     int? page,
     int? pagesCount,
     int? rowsCount,
@@ -139,19 +139,19 @@ abstract class _$$KanbanPageImplCopyWith<$Res>
   });
 
   @override
-  $KpiApiMessagesCopyWith<$Res> get apiMessages;
+  $KpiApiMessagesEntityCopyWith<$Res> get apiMessages;
 }
 
 /// @nodoc
-class __$$KanbanPageImplCopyWithImpl<$Res>
-    extends _$KanbanPageCopyWithImpl<$Res, _$KanbanPageImpl>
-    implements _$$KanbanPageImplCopyWith<$Res> {
-  __$$KanbanPageImplCopyWithImpl(
-    _$KanbanPageImpl _value,
-    $Res Function(_$KanbanPageImpl) _then,
+class __$$KanbanPageEntityImplCopyWithImpl<$Res>
+    extends _$KanbanPageEntityCopyWithImpl<$Res, _$KanbanPageEntityImpl>
+    implements _$$KanbanPageEntityImplCopyWith<$Res> {
+  __$$KanbanPageEntityImplCopyWithImpl(
+    _$KanbanPageEntityImpl _value,
+    $Res Function(_$KanbanPageEntityImpl) _then,
   ) : super(_value, _then);
 
-  /// Create a copy of KanbanPage
+  /// Create a copy of KanbanPageEntity
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -164,17 +164,17 @@ class __$$KanbanPageImplCopyWithImpl<$Res>
     Object? rowsTotalCount = freezed,
   }) {
     return _then(
-      _$KanbanPageImpl(
+      _$KanbanPageEntityImpl(
         apiMessages:
             null == apiMessages
                 ? _value.apiMessages
                 : apiMessages // ignore: cast_nullable_to_non_nullable
-                    as KpiApiMessages,
+                    as KpiApiMessagesEntity,
         rows:
             null == rows
                 ? _value._rows
                 : rows // ignore: cast_nullable_to_non_nullable
-                    as List<Task>,
+                    as List<TaskEntity>,
         page:
             freezed == page
                 ? _value.page
@@ -202,10 +202,10 @@ class __$$KanbanPageImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$KanbanPageImpl implements _KanbanPage {
-  const _$KanbanPageImpl({
+class _$KanbanPageEntityImpl implements _KanbanPageEntity {
+  const _$KanbanPageEntityImpl({
     required this.apiMessages,
-    required final List<Task> rows,
+    required final List<TaskEntity> rows,
     this.page,
     this.pagesCount,
     this.rowsCount,
@@ -213,10 +213,10 @@ class _$KanbanPageImpl implements _KanbanPage {
   }) : _rows = rows;
 
   @override
-  final KpiApiMessages apiMessages;
-  final List<Task> _rows;
+  final KpiApiMessagesEntity apiMessages;
+  final List<TaskEntity> _rows;
   @override
-  List<Task> get rows {
+  List<TaskEntity> get rows {
     if (_rows is EqualUnmodifiableListView) return _rows;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_rows);
@@ -233,14 +233,14 @@ class _$KanbanPageImpl implements _KanbanPage {
 
   @override
   String toString() {
-    return 'KanbanPage(apiMessages: $apiMessages, rows: $rows, page: $page, pagesCount: $pagesCount, rowsCount: $rowsCount, rowsTotalCount: $rowsTotalCount)';
+    return 'KanbanPageEntity(apiMessages: $apiMessages, rows: $rows, page: $page, pagesCount: $pagesCount, rowsCount: $rowsCount, rowsTotalCount: $rowsTotalCount)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$KanbanPageImpl &&
+            other is _$KanbanPageEntityImpl &&
             (identical(other.apiMessages, apiMessages) ||
                 other.apiMessages == apiMessages) &&
             const DeepCollectionEquality().equals(other._rows, _rows) &&
@@ -264,29 +264,32 @@ class _$KanbanPageImpl implements _KanbanPage {
     rowsTotalCount,
   );
 
-  /// Create a copy of KanbanPage
+  /// Create a copy of KanbanPageEntity
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$KanbanPageImplCopyWith<_$KanbanPageImpl> get copyWith =>
-      __$$KanbanPageImplCopyWithImpl<_$KanbanPageImpl>(this, _$identity);
+  _$$KanbanPageEntityImplCopyWith<_$KanbanPageEntityImpl> get copyWith =>
+      __$$KanbanPageEntityImplCopyWithImpl<_$KanbanPageEntityImpl>(
+        this,
+        _$identity,
+      );
 }
 
-abstract class _KanbanPage implements KanbanPage {
-  const factory _KanbanPage({
-    required final KpiApiMessages apiMessages,
-    required final List<Task> rows,
+abstract class _KanbanPageEntity implements KanbanPageEntity {
+  const factory _KanbanPageEntity({
+    required final KpiApiMessagesEntity apiMessages,
+    required final List<TaskEntity> rows,
     final int? page,
     final int? pagesCount,
     final int? rowsCount,
     final int? rowsTotalCount,
-  }) = _$KanbanPageImpl;
+  }) = _$KanbanPageEntityImpl;
 
   @override
-  KpiApiMessages get apiMessages;
+  KpiApiMessagesEntity get apiMessages;
   @override
-  List<Task> get rows;
+  List<TaskEntity> get rows;
   @override
   int? get page;
   @override
@@ -296,10 +299,10 @@ abstract class _KanbanPage implements KanbanPage {
   @override
   int? get rowsTotalCount;
 
-  /// Create a copy of KanbanPage
+  /// Create a copy of KanbanPageEntity
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$KanbanPageImplCopyWith<_$KanbanPageImpl> get copyWith =>
+  _$$KanbanPageEntityImplCopyWith<_$KanbanPageEntityImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

@@ -8,8 +8,8 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:kanbanboard/core/base/base_page_state.dart';
 import 'package:kanbanboard/core/di/app_module.dart';
 import 'package:kanbanboard/core/theme/app_colors.dart';
-import 'package:kanbanboard/features/kanban/presentation/models/kanban_board_card_ui.dart';
-import 'package:kanbanboard/features/kanban/presentation/models/kanban_board_column_ui.dart';
+import 'package:kanbanboard/features/kanban/presentation/models/kanban_board.dart';
+import 'package:kanbanboard/features/kanban/presentation/models/kanban_board_card.dart';
 import 'package:kanbanboard/features/kanban/presentation/stores/kanban_feed_store.dart';
 
 const double _kanbanColumnWidth = 300;
@@ -57,13 +57,14 @@ class _KanbanFeedWebPageState extends BasePageState<KanbanFeedWebPage, KanbanFee
       ),
       body: Observer(
         builder: (_) {
-          if (store.isLoading && store.columns == null) {
+          if (store.isLoading && store.board == null) {
             return const Center(child: CircularProgressIndicator());
           }
-          final columns = store.columns;
-          if (columns == null) {
+          final kanbanBoard = store.board;
+          if (kanbanBoard == null) {
             return const Center(child: Text('Нет данных'));
           }
+          final columns = kanbanBoard.columns;
           if (columns.isEmpty) {
             return const Center(child: Text('Нет колонок'));
           }
@@ -79,15 +80,12 @@ class _KanbanFeedWebPageState extends BasePageState<KanbanFeedWebPage, KanbanFee
                     child: DragAndDropLists(
                       scrollController: _kanbanHScroll,
                       axis: Axis.horizontal,
-                      /// Обязательно для горизонтального режима: в пакете `listPadding!` (см. drag_and_drop_list.dart ~105).
                       listPadding: EdgeInsets.zero,
                       listWidth: _kanbanColumnWidth,
                       listDivider: const SizedBox(width: 8),
                       listDividerOnLastChild: false,
                       lastListTargetSize: 48,
-                      /// Невидимая цель Draggable; видимая иконка — в [_KanbanTaskCard] (отступ 16 от краёв).
                       itemDragHandle: _buildInvisibleDragHandle(theme),
-                      /// При наличии [itemDragHandle] перетаскивание идёт с ручки; значение почти не используется.
                       itemDragOnLongPress: true,
                       listDragOnLongPress: true,
                       removeTopPadding: true,
@@ -124,9 +122,7 @@ class _KanbanFeedWebPageState extends BasePageState<KanbanFeedWebPage, KanbanFee
   Color _columnBackgroundColor(int columnIndex) =>
       AppColors.kanbanColumnTints[columnIndex % AppColors.kanbanColumnTints.length];
 
-  /// [context] — из [State], не из замыкания [Observer]; перед диалогом проверяем [mounted].
-  void _openEditTaskDialog(KanbanBoardCardUi card) {
-    if (!mounted) return;
+  void _openEditTaskDialog(KanbanBoardCard card) {
     _showEditTaskNameDialog(
       context,
       initialName: card.name,
@@ -136,7 +132,7 @@ class _KanbanFeedWebPageState extends BasePageState<KanbanFeedWebPage, KanbanFee
 
   DragAndDropList _buildKanbanDragColumn({
     required ThemeData theme,
-    required KanbanBoardColumnUi column,
+    required KanbanBoardColumn column,
     required int listIndex,
   }) {
     final tint = _columnBackgroundColor(listIndex);
@@ -188,7 +184,6 @@ class _KanbanFeedWebPageState extends BasePageState<KanbanFeedWebPage, KanbanFee
     );
   }
 
-  /// Одна конфигурация на билд; цвет иконки под невидимой целью не важен.
   DragHandle _buildInvisibleDragHandle(ThemeData theme) {
     return DragHandle(
       onLeft: false,
@@ -218,7 +213,7 @@ class _KanbanTaskCard extends StatefulWidget {
     required this.onEdit,
   });
 
-  final KanbanBoardCardUi card;
+  final KanbanBoardCard card;
   final Color columnTint;
   final VoidCallback onEdit;
 
@@ -345,7 +340,6 @@ Future<void> _showEditTaskNameDialog(
   );
 }
 
-/// Контроллер живёт в [State] и освобождается в [dispose] — не в функции показа диалога.
 class _EditTaskNameDialogContent extends StatefulWidget {
   const _EditTaskNameDialogContent({
     required this.initialName,

@@ -16,37 +16,40 @@ final _privateConstructorUsedError = UnsupportedError(
 );
 
 /// @nodoc
-mixin _$Task {
+mixin _$TaskEntity {
   String get name => throw _privateConstructorUsedError;
   int get indicatorToMoId => throw _privateConstructorUsedError;
   int get parentId => throw _privateConstructorUsedError;
   int get order => throw _privateConstructorUsedError;
 
-  /// Create a copy of Task
+  /// Create a copy of TaskEntity
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  $TaskCopyWith<Task> get copyWith => throw _privateConstructorUsedError;
+  $TaskEntityCopyWith<TaskEntity> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $TaskCopyWith<$Res> {
-  factory $TaskCopyWith(Task value, $Res Function(Task) then) =
-      _$TaskCopyWithImpl<$Res, Task>;
+abstract class $TaskEntityCopyWith<$Res> {
+  factory $TaskEntityCopyWith(
+    TaskEntity value,
+    $Res Function(TaskEntity) then,
+  ) = _$TaskEntityCopyWithImpl<$Res, TaskEntity>;
   @useResult
   $Res call({String name, int indicatorToMoId, int parentId, int order});
 }
 
 /// @nodoc
-class _$TaskCopyWithImpl<$Res, $Val extends Task>
-    implements $TaskCopyWith<$Res> {
-  _$TaskCopyWithImpl(this._value, this._then);
+class _$TaskEntityCopyWithImpl<$Res, $Val extends TaskEntity>
+    implements $TaskEntityCopyWith<$Res> {
+  _$TaskEntityCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
 
-  /// Create a copy of Task
+  /// Create a copy of TaskEntity
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -85,24 +88,27 @@ class _$TaskCopyWithImpl<$Res, $Val extends Task>
 }
 
 /// @nodoc
-abstract class _$$TaskImplCopyWith<$Res> implements $TaskCopyWith<$Res> {
-  factory _$$TaskImplCopyWith(
-    _$TaskImpl value,
-    $Res Function(_$TaskImpl) then,
-  ) = __$$TaskImplCopyWithImpl<$Res>;
+abstract class _$$TaskEntityImplCopyWith<$Res>
+    implements $TaskEntityCopyWith<$Res> {
+  factory _$$TaskEntityImplCopyWith(
+    _$TaskEntityImpl value,
+    $Res Function(_$TaskEntityImpl) then,
+  ) = __$$TaskEntityImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({String name, int indicatorToMoId, int parentId, int order});
 }
 
 /// @nodoc
-class __$$TaskImplCopyWithImpl<$Res>
-    extends _$TaskCopyWithImpl<$Res, _$TaskImpl>
-    implements _$$TaskImplCopyWith<$Res> {
-  __$$TaskImplCopyWithImpl(_$TaskImpl _value, $Res Function(_$TaskImpl) _then)
-    : super(_value, _then);
+class __$$TaskEntityImplCopyWithImpl<$Res>
+    extends _$TaskEntityCopyWithImpl<$Res, _$TaskEntityImpl>
+    implements _$$TaskEntityImplCopyWith<$Res> {
+  __$$TaskEntityImplCopyWithImpl(
+    _$TaskEntityImpl _value,
+    $Res Function(_$TaskEntityImpl) _then,
+  ) : super(_value, _then);
 
-  /// Create a copy of Task
+  /// Create a copy of TaskEntity
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -113,7 +119,7 @@ class __$$TaskImplCopyWithImpl<$Res>
     Object? order = null,
   }) {
     return _then(
-      _$TaskImpl(
+      _$TaskEntityImpl(
         name:
             null == name
                 ? _value.name
@@ -141,8 +147,8 @@ class __$$TaskImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$TaskImpl implements _Task {
-  const _$TaskImpl({
+class _$TaskEntityImpl implements _TaskEntity {
+  const _$TaskEntityImpl({
     required this.name,
     required this.indicatorToMoId,
     required this.parentId,
@@ -160,14 +166,14 @@ class _$TaskImpl implements _Task {
 
   @override
   String toString() {
-    return 'Task(name: $name, indicatorToMoId: $indicatorToMoId, parentId: $parentId, order: $order)';
+    return 'TaskEntity(name: $name, indicatorToMoId: $indicatorToMoId, parentId: $parentId, order: $order)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$TaskImpl &&
+            other is _$TaskEntityImpl &&
             (identical(other.name, name) || other.name == name) &&
             (identical(other.indicatorToMoId, indicatorToMoId) ||
                 other.indicatorToMoId == indicatorToMoId) &&
@@ -180,22 +186,22 @@ class _$TaskImpl implements _Task {
   int get hashCode =>
       Object.hash(runtimeType, name, indicatorToMoId, parentId, order);
 
-  /// Create a copy of Task
+  /// Create a copy of TaskEntity
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$TaskImplCopyWith<_$TaskImpl> get copyWith =>
-      __$$TaskImplCopyWithImpl<_$TaskImpl>(this, _$identity);
+  _$$TaskEntityImplCopyWith<_$TaskEntityImpl> get copyWith =>
+      __$$TaskEntityImplCopyWithImpl<_$TaskEntityImpl>(this, _$identity);
 }
 
-abstract class _Task implements Task {
-  const factory _Task({
+abstract class _TaskEntity implements TaskEntity {
+  const factory _TaskEntity({
     required final String name,
     required final int indicatorToMoId,
     required final int parentId,
     required final int order,
-  }) = _$TaskImpl;
+  }) = _$TaskEntityImpl;
 
   @override
   String get name;
@@ -206,10 +212,10 @@ abstract class _Task implements Task {
   @override
   int get order;
 
-  /// Create a copy of Task
+  /// Create a copy of TaskEntity
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$TaskImplCopyWith<_$TaskImpl> get copyWith =>
+  _$$TaskEntityImplCopyWith<_$TaskEntityImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

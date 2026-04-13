@@ -5,15 +5,14 @@ import 'package:kanbanboard/features/kanban/domain/entities/task.dart';
 
 part 'kanban_page.freezed.dart';
 
-/// Снимок данных для канбан-страницы после маппинга ответа `get_mo_indicators`.
 @freezed
-class KanbanPage with _$KanbanPage {
-  const factory KanbanPage({
-    required KpiApiMessages apiMessages,
-    required List<Task> rows,
+class KanbanPageEntity with _$KanbanPageEntity {
+  const factory KanbanPageEntity({
+    required KpiApiMessagesEntity apiMessages,
+    required List<TaskEntity> rows,
     int? page,
     int? pagesCount,
     int? rowsCount,
     int? rowsTotalCount,
-  }) = _KanbanPage;
+  }) = _KanbanPageEntity;
 }

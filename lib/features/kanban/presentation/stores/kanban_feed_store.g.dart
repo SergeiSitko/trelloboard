@@ -9,21 +9,21 @@ part of 'kanban_feed_store.dart';
 // ignore_for_file: non_constant_identifier_names, unnecessary_brace_in_string_interps, unnecessary_lambdas, prefer_expression_function_bodies, lines_longer_than_80_chars, avoid_as, avoid_annotating_with_dynamic, no_leading_underscores_for_local_identifiers
 
 mixin _$KanbanFeedStore on _KanbanFeedStore, Store {
-  late final _$columnsAtom = Atom(
-    name: '_KanbanFeedStore.columns',
+  late final _$boardAtom = Atom(
+    name: '_KanbanFeedStore.board',
     context: context,
   );
 
   @override
-  List<KanbanBoardColumnUi>? get columns {
-    _$columnsAtom.reportRead();
-    return super.columns;
+  KanbanBoard? get board {
+    _$boardAtom.reportRead();
+    return super.board;
   }
 
   @override
-  set columns(List<KanbanBoardColumnUi>? value) {
-    _$columnsAtom.reportWrite(value, super.columns, () {
-      super.columns = value;
+  set board(KanbanBoard? value) {
+    _$boardAtom.reportWrite(value, super.board, () {
+      super.board = value;
     });
   }
 
@@ -71,38 +71,6 @@ mixin _$KanbanFeedStore on _KanbanFeedStore, Store {
     );
   }
 
-  late final _$reorderCardAsyncAction = AsyncAction(
-    '_KanbanFeedStore.reorderCard',
-    context: context,
-  );
-
-  @override
-  Future<void> reorderCard({
-    required int indicatorToMoId,
-    required int parentId,
-    required int order,
-  }) {
-    return _$reorderCardAsyncAction.run(
-      () => super.reorderCard(
-        indicatorToMoId: indicatorToMoId,
-        parentId: parentId,
-        order: order,
-      ),
-    );
-  }
-
-  late final _$createTaskAsyncAction = AsyncAction(
-    '_KanbanFeedStore.createTask',
-    context: context,
-  );
-
-  @override
-  Future<void> createTask({required String name, required int parentId}) {
-    return _$createTaskAsyncAction.run(
-      () => super.createTask(name: name, parentId: parentId),
-    );
-  }
-
   late final _$_KanbanFeedStoreActionController = ActionController(
     name: '_KanbanFeedStore',
     context: context,
@@ -123,7 +91,7 @@ mixin _$KanbanFeedStore on _KanbanFeedStore, Store {
   @override
   String toString() {
     return '''
-columns: ${columns}
+board: ${board}
     ''';
   }
 }

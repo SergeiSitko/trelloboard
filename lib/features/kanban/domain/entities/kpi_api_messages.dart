@@ -2,16 +2,15 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'kpi_api_messages.freezed.dart';
 
-/// Сообщения KPI в ответе API (`MESSAGES.error` / `warning` / `info`).
 @freezed
-class KpiApiMessages with _$KpiApiMessages {
-  const factory KpiApiMessages({
+class KpiApiMessagesEntity with _$KpiApiMessagesEntity {
+  const factory KpiApiMessagesEntity({
     String? error,
     String? warning,
     String? info,
-  }) = _KpiApiMessages;
+  }) = _KpiApiMessagesEntity;
 }
 
-extension KpiApiMessagesX on KpiApiMessages {
+extension KpiApiMessagesEntityX on KpiApiMessagesEntity {
   bool get hasError => error != null && error!.trim().isNotEmpty;
 }

@@ -9,13 +9,13 @@ class LoadKanbanUseCase {
 
   final TaskRepository _repository;
 
-  Future<KanbanFeedLoadResult> call() async {
+  Future<KanbanFeedLoadResultEntity> call() async {
     final page = await _repository.loadKanbanPage();
     final msg = page.apiMessages;
     if (msg.hasError) {
       final text = msg.error?.trim();
       throw KanbanServerException(text.isNullOrEmpty ? null : text);
     }
-    return KanbanFeedLoadResult(rows: page.rows);
+    return KanbanFeedLoadResultEntity(rows: page.rows);
   }
 }

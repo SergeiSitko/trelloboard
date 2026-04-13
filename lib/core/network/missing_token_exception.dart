@@ -1,7 +1,12 @@
-/// Нет Bearer-токена в сборке — показываем пользователю как отсутствие прав.
-/// Выставляется из [AuthInterceptor], если запрос ушёл в Dio без настроенного токена.
-class MissingTokenException implements Exception {
-  const MissingTokenException();
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'missing_token_exception.freezed.dart';
+
+@freezed
+class MissingTokenException with _$MissingTokenException implements Exception {
+  const factory MissingTokenException() = _MissingTokenException;
+
+  const MissingTokenException._();
 
   static const String userMessage = 'У вас нет прав на доступ к данным.';
 

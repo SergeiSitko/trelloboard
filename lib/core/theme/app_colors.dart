@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Общие цвета приложения (светлая тема).
 abstract final class AppColors {
   AppColors._();
 

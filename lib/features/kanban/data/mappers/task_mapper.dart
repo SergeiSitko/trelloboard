@@ -5,13 +5,12 @@ import 'package:kanbanboard/features/kanban/domain/entities/kanban_page.dart';
 import 'package:kanbanboard/features/kanban/domain/entities/kpi_api_messages.dart';
 import 'package:kanbanboard/features/kanban/domain/entities/task.dart';
 
-/// DTO → domain (freezed).
-class MoIndicatorsMapper {
-  KanbanPage toDomain(MoIndicatorsResponseDto dto) {
+class TaskMapper {
+  KanbanPageEntity toDomain(MoIndicatorsResponseDto dto) {
     final data = dto.data;
-    final rows = data?.rows.map(_rowToDomain).toList() ?? const <Task>[];
+    final rows = data?.rows.map(_rowToDomain).toList() ?? const <TaskEntity>[];
 
-    return KanbanPage(
+    return KanbanPageEntity(
       apiMessages: _messagesToDomain(dto.messages),
       rows: rows,
       page: data?.page,
@@ -21,20 +20,20 @@ class MoIndicatorsMapper {
     );
   }
 
-  KpiApiMessages _messagesToDomain(KpiMessagesDto dto) {
-    return KpiApiMessages(
+  KpiApiMessagesEntity _messagesToDomain(KpiMessagesDto dto) {
+    return KpiApiMessagesEntity(
       error: dto.error,
       warning: dto.warning,
       info: dto.info,
     );
   }
 
-  Task _rowToDomain(IndicatorRowDto dto) {
+  TaskEntity _rowToDomain(IndicatorRowDto dto) {
     return rowToTask(dto);
   }
 
-  Task rowToTask(IndicatorRowDto dto) {
-    return Task(
+  TaskEntity rowToTask(IndicatorRowDto dto) {
+    return TaskEntity(
       name: dto.name,
       indicatorToMoId: dto.indicatorToMoId,
       parentId: dto.parentId,
@@ -42,7 +41,7 @@ class MoIndicatorsMapper {
     );
   }
 
-  IndicatorRowDto taskToDto(Task task) {
+  IndicatorRowDto taskToDto(TaskEntity task) {
     return IndicatorRowDto(
       name: task.name,
       indicatorToMoId: task.indicatorToMoId,

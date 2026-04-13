@@ -4,9 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:kanbanboard/features/kanban/data/models/dto/mo_indicators_response_dto.dart';
 
-/// Локальный кэш JSON → тот же [MoIndicatorsResponseDto], что с API.
-class IndicatorsLocalDataSource {
-  IndicatorsLocalDataSource(this._prefs);
+class TaskLocalRepository {
+  TaskLocalRepository(this._prefs);
 
   final SharedPreferences _prefs;
 
