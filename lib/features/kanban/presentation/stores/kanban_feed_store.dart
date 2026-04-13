@@ -1,55 +1,44 @@
 // ignore_for_file: library_private_types_in_public_api
 
 import 'package:kanbanboard/core/base/base_store.dart';
+import 'package:kanbanboard/core/base/ui_message_models.dart';
 import 'package:kanbanboard/features/kanban/domain/entities/kanban_column.dart';
 import 'package:kanbanboard/features/kanban/domain/entities/task.dart';
-import 'package:kanbanboard/features/kanban/domain/use_cases/load_kanban_indicators_use_case.dart';
+import 'package:kanbanboard/features/kanban/domain/repositories/task_repository.dart';
+import 'package:kanbanboard/features/kanban/domain/use_cases/load_kanban_use_case.dart';
+import 'package:kanbanboard/features/kanban/presentation/load_failure_message.dart';
 import 'package:mobx/mobx.dart';
 
 part 'kanban_feed_store.g.dart';
 
-/// Стор ленты/канбана: UI → use case → repository → data → domain сюда.
 class KanbanFeedStore = _KanbanFeedStore with _$KanbanFeedStore;
 
 abstract class _KanbanFeedStore extends BaseStore with Store {
-  _KanbanFeedStore(this._loadKanbanIndicators);
+  _KanbanFeedStore(this._loadKanban, this._repository);
 
-  final LoadKanbanIndicatorsUseCase _loadKanbanIndicators;
+  final LoadKanbanUseCase _loadKanban;
+  final TaskRepository _repository;
 
-  /// `null` — ещё не загружали; иначе карта колонок из [rows] use case.
   @observable
   Map<KanbanColumn, List<Task>>? columnTasks;
-
-  /// Из `MESSAGES.warning` (use case не считает это ошибкой).
-  @observable
-  String? apiWarning;
-
-  /// Из `MESSAGES.info`.
-  @observable
-  String? apiInfo;
 
   @action
   Future<void> load() async {
     setLoading(true);
-    loadError = null;
     try {
-      final result = await _loadKanbanIndicators();
+      final result = await _loadKanban();
       columnTasks = _buildColumnTasksMap(result.rows);
-      apiWarning = result.warningMessage;
-      apiInfo = result.infoMessage;
     } catch (e) {
-      // Exception и Error в Dart разные ветки; throw может быть не тем и не другим.
-      // Универсальный catch — чтобы не терять сбой в Zone.
-      loadError = e.toString();
-      columnTasks = null;
-      apiWarning = null;
-      apiInfo = null;
+      final ex = e is Exception ? e : Exception(e.toString());
+      showSnackBar(
+        message: kanbanLoadFailureMessage(ex),
+        type: SnackBarType.error,
+      );
     } finally {
       setLoading(false);
     }
   }
 
-  /// Имя колонки: строка с `indicator_to_mo_id == parent_id`; карточки — без строки-папки.
   Map<KanbanColumn, List<Task>> _buildColumnTasksMap(List<Task> rows) {
     if (rows.isEmpty) {
       return {};
@@ -74,6 +63,32 @@ abstract class _KanbanFeedStore extends BaseStore with Store {
       }
     }
     return 'Колонка $parentId';
+  }
+
+  @action
+  Future<void> updateTaskName(int indicatorToMoId, String newName) async {
+    final map = columnTasks;
+    if (map == null) return;
+    final name = newName.trim();
+    if (name.isEmpty) return;
+    try {
+      final updated = await _repository.updateTaskName(indicatorToMoId, name);
+      final newMap = <KanbanColumn, List<Task>>{};
+      for (final e in map.entries) {
+        newMap[e.key] = e.value
+            .map(
+              (t) => t.indicatorToMoId == indicatorToMoId ? updated : t,
+            )
+            .toList();
+      }
+      columnTasks = newMap;
+    } catch (e) {
+      final ex = e is Exception ? e : Exception(e.toString());
+      showSnackBar(
+        message: kanbanLoadFailureMessage(ex),
+        type: SnackBarType.error,
+      );
+    }
   }
 
   @action

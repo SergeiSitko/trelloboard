@@ -7,9 +7,9 @@ import 'package:kanbanboard/core/network/dio_provider.dart';
 import 'package:kanbanboard/features/kanban/data/datasources/indicators_local_datasource.dart';
 import 'package:kanbanboard/features/kanban/data/datasources/indicators_remote_datasource.dart';
 import 'package:kanbanboard/features/kanban/data/mappers/mo_indicators_mapper.dart';
-import 'package:kanbanboard/features/kanban/data/repositories/indicators_repository_impl.dart';
-import 'package:kanbanboard/features/kanban/domain/repositories/indicators_repository.dart';
-import 'package:kanbanboard/features/kanban/domain/use_cases/load_kanban_indicators_use_case.dart';
+import 'package:kanbanboard/features/kanban/data/repositories/task_repository_impl.dart';
+import 'package:kanbanboard/features/kanban/domain/repositories/task_repository.dart';
+import 'package:kanbanboard/features/kanban/domain/use_cases/load_kanban_use_case.dart';
 import 'package:kanbanboard/features/kanban/presentation/stores/kanban_feed_store.dart';
 
 final getIt = GetIt.instance;
@@ -33,18 +33,21 @@ class AppModule {
       () => IndicatorsLocalDataSource(getIt<SharedPreferences>()),
     );
     getIt.registerLazySingleton<MoIndicatorsMapper>(MoIndicatorsMapper.new);
-    getIt.registerLazySingleton<IndicatorsRepository>(
-      () => IndicatorsRepositoryImpl(
+    getIt.registerLazySingleton<TaskRepository>(
+      () => TaskRepositoryImpl(
         getIt<IndicatorsRemoteDataSource>(),
         getIt<IndicatorsLocalDataSource>(),
         getIt<MoIndicatorsMapper>(),
       ),
     );
-    getIt.registerFactory<LoadKanbanIndicatorsUseCase>(
-      () => LoadKanbanIndicatorsUseCase(getIt<IndicatorsRepository>()),
+    getIt.registerFactory<LoadKanbanUseCase>(
+      () => LoadKanbanUseCase(getIt<TaskRepository>()),
     );
     getIt.registerFactory<KanbanFeedStore>(
-      () => KanbanFeedStore(getIt<LoadKanbanIndicatorsUseCase>()),
+      () => KanbanFeedStore(
+        getIt<LoadKanbanUseCase>(),
+        getIt<TaskRepository>(),
+      ),
     );
   }
 }

@@ -30,6 +30,10 @@ class MoIndicatorsMapper {
   }
 
   Task _rowToDomain(IndicatorRowDto dto) {
+    return rowToTask(dto);
+  }
+
+  Task rowToTask(IndicatorRowDto dto) {
     return Task(
       name: dto.name,
       indicatorToMoId: dto.indicatorToMoId,

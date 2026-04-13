@@ -27,42 +27,6 @@ mixin _$KanbanFeedStore on _KanbanFeedStore, Store {
     });
   }
 
-  late final _$apiWarningAtom = Atom(
-    name: '_KanbanFeedStore.apiWarning',
-    context: context,
-  );
-
-  @override
-  String? get apiWarning {
-    _$apiWarningAtom.reportRead();
-    return super.apiWarning;
-  }
-
-  @override
-  set apiWarning(String? value) {
-    _$apiWarningAtom.reportWrite(value, super.apiWarning, () {
-      super.apiWarning = value;
-    });
-  }
-
-  late final _$apiInfoAtom = Atom(
-    name: '_KanbanFeedStore.apiInfo',
-    context: context,
-  );
-
-  @override
-  String? get apiInfo {
-    _$apiInfoAtom.reportRead();
-    return super.apiInfo;
-  }
-
-  @override
-  set apiInfo(String? value) {
-    _$apiInfoAtom.reportWrite(value, super.apiInfo, () {
-      super.apiInfo = value;
-    });
-  }
-
   late final _$loadAsyncAction = AsyncAction(
     '_KanbanFeedStore.load',
     context: context,
@@ -71,6 +35,18 @@ mixin _$KanbanFeedStore on _KanbanFeedStore, Store {
   @override
   Future<void> load() {
     return _$loadAsyncAction.run(() => super.load());
+  }
+
+  late final _$updateTaskNameAsyncAction = AsyncAction(
+    '_KanbanFeedStore.updateTaskName',
+    context: context,
+  );
+
+  @override
+  Future<void> updateTaskName(int indicatorToMoId, String newName) {
+    return _$updateTaskNameAsyncAction.run(
+      () => super.updateTaskName(indicatorToMoId, newName),
+    );
   }
 
   late final _$reorderCardAsyncAction = AsyncAction(
@@ -108,9 +84,7 @@ mixin _$KanbanFeedStore on _KanbanFeedStore, Store {
   @override
   String toString() {
     return '''
-columnTasks: ${columnTasks},
-apiWarning: ${apiWarning},
-apiInfo: ${apiInfo}
+columnTasks: ${columnTasks}
     ''';
   }
 }

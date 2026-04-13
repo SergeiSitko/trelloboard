@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:kanbanboard/features/kanban/data/constants/indicators_api_paths.dart';
 import 'package:kanbanboard/features/kanban/data/models/dto/mo_indicators_response_dto.dart';
 import 'package:kanbanboard/features/kanban/data/models/kanban_indicators_query.dart';
+import 'package:kanbanboard/features/kanban/domain/exceptions/network_exception.dart';
 
 /// Только сеть: multipart → JSON → DTO. Без domain и без маппинга в сущности.
 class IndicatorsRemoteDataSource {
@@ -33,4 +34,16 @@ class IndicatorsRemoteException implements Exception {
   IndicatorsRemoteException(this.statusCode, this.body);
   final int statusCode;
   final Object? body;
+}
+
+extension IndicatorsRemoteExceptionAsNetwork on IndicatorsRemoteException {
+  NetworkException get asNetworkException {
+    if (statusCode != 0) {
+      return NetworkException(
+        kind: NetworkFailureKind.httpError,
+        statusCode: statusCode,
+      );
+    }
+    return const NetworkException(kind: NetworkFailureKind.unknown);
+  }
 }

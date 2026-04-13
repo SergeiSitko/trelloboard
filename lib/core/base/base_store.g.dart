@@ -33,13 +33,13 @@ mixin _$BaseStore on _BaseStore, Store {
   );
 
   @override
-  String? get loadError {
+  Exception? get loadError {
     _$loadErrorAtom.reportRead();
     return super.loadError;
   }
 
   @override
-  set loadError(String? value) {
+  set loadError(Exception? value) {
     _$loadErrorAtom.reportWrite(value, super.loadError, () {
       super.loadError = value;
     });

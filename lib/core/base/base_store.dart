@@ -22,9 +22,8 @@ abstract class _BaseStore with Store {
   @observable
   bool isLoading = false;
 
-  /// Ошибка последней загрузки данных (`null` — без ошибки). Экран может показать плейсхолдер или SnackBar.
   @observable
-  String? loadError;
+  Exception? loadError;
 
   // UI Stream контроллеры (для локального UI, если понадобится)
   final StreamController<ToastMessage> _toastController =
