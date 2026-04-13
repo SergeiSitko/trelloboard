@@ -41,4 +41,13 @@ class MoIndicatorsMapper {
       order: dto.order,
     );
   }
+
+  IndicatorRowDto taskToDto(Task task) {
+    return IndicatorRowDto(
+      name: task.name,
+      indicatorToMoId: task.indicatorToMoId,
+      parentId: task.parentId,
+      order: task.order,
+    );
+  }
 }

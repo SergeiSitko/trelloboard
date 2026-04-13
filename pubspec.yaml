@@ -24,6 +24,7 @@ dependencies:
   flutter_mobx: ^2.0.6+1
   fluttertoast: ^8.2.12
   go_router: ^17.0.0
+  drag_and_drop_lists: ^0.4.2
 
 dev_dependencies:
   flutter_test:

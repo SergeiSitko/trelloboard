@@ -6,4 +6,7 @@ abstract class TaskRepository {
 
   /// Обновляет название в локальном кэше и возвращает актуальную карточку.
   Future<Task> updateTaskName(int indicatorToMoId, String newName);
+
+  /// Полная замена строк в локальном кэше (после DnD карточек).
+  Future<void> persistKanbanRows(List<Task> rows);
 }

@@ -82,4 +82,17 @@ class TaskRepositoryImpl implements TaskRepository {
     await _local.saveDto(key, newDto);
     return _mapper.rowToTask(updatedRow);
   }
+
+  @override
+  Future<void> persistKanbanRows(List<Task> rows) async {
+    final key = _query.cacheKey;
+    final cached = await _local.readDto(key);
+    final data = cached?.data;
+    if (cached == null || data == null) {
+      throw const KanbanCacheEmptyException();
+    }
+    final dtos = rows.map(_mapper.taskToDto).toList();
+    final newData = data.copyWith(rows: dtos);
+    await _local.saveDto(key, cached.copyWith(data: newData));
+  }
 }

@@ -1,12 +1,15 @@
+import 'dart:async';
+
+import 'package:drag_and_drop_lists/drag_and_drop_lists.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 
 import 'package:kanbanboard/core/base/base_page_state.dart';
 import 'package:kanbanboard/core/di/app_module.dart';
 import 'package:kanbanboard/core/theme/app_colors.dart';
-import 'package:kanbanboard/features/kanban/domain/entities/task.dart';
+import 'package:kanbanboard/features/kanban/presentation/models/kanban_board_card_ui.dart';
+import 'package:kanbanboard/features/kanban/presentation/models/kanban_board_column_ui.dart';
 import 'package:kanbanboard/features/kanban/presentation/stores/kanban_feed_store.dart';
 
 const double _kanbanColumnWidth = 300;
@@ -22,9 +25,6 @@ class KanbanFeedWebPage extends StatefulWidget {
 
 class _KanbanFeedWebPageState extends BasePageState<KanbanFeedWebPage, KanbanFeedStore> {
   final ScrollController _kanbanHScroll = ScrollController();
-
-  Color _columnBackgroundColor(int columnIndex) =>
-      AppColors.kanbanColumnTints[columnIndex % AppColors.kanbanColumnTints.length];
 
   @override
   KanbanFeedStore createStore() => getIt<KanbanFeedStore>();
@@ -43,6 +43,7 @@ class _KanbanFeedWebPageState extends BasePageState<KanbanFeedWebPage, KanbanFee
 
   @override
   Widget buildPage(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         title: const Text('Задачи'),
@@ -56,14 +57,14 @@ class _KanbanFeedWebPageState extends BasePageState<KanbanFeedWebPage, KanbanFee
       ),
       body: Observer(
         builder: (_) {
-          if (store.isLoading && store.columnTasks == null) {
+          if (store.isLoading && store.columns == null) {
             return const Center(child: CircularProgressIndicator());
           }
-          final map = store.columnTasks;
-          if (map == null) {
+          final columns = store.columns;
+          if (columns == null) {
             return const Center(child: Text('Нет данных'));
           }
-          if (map.isEmpty) {
+          if (columns.isEmpty) {
             return const Center(child: Text('Нет колонок'));
           }
           return Column(
@@ -73,38 +74,42 @@ class _KanbanFeedWebPageState extends BasePageState<KanbanFeedWebPage, KanbanFee
                 child: Scrollbar(
                   controller: _kanbanHScroll,
                   thumbVisibility: true,
-                  child: Listener(
-                    onPointerSignal: (signal) {
-                      if (signal is PointerScrollEvent) {
-                        final dy = signal.scrollDelta.dy;
-                        if (dy == 0 || !_kanbanHScroll.hasClients) return;
-                        final p = _kanbanHScroll.position;
-                        final next = (p.pixels + dy).clamp(
-                          p.minScrollExtent,
-                          p.maxScrollExtent,
-                        );
-                        _kanbanHScroll.jumpTo(next);
-                      }
-                    },
-                    child: ListView.separated(
-                      controller: _kanbanHScroll,
-                      scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.all(8),
-                      itemCount: map.length,
-                      separatorBuilder: (_, __) => const SizedBox(width: 8),
-                      itemBuilder: (context, index) {
-                        final entry = map.entries.elementAt(index);
-                        return SizedBox(
-                          width: _kanbanColumnWidth,
-                          child: _ColumnBlock(
-                            columnTint: _columnBackgroundColor(index),
-                            title: entry.key.name,
-                            tasks: entry.value,
-                            onSaveTaskName: (task, name) =>
-                                store.updateTaskName(task.indicatorToMoId, name),
+                  child: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: DragAndDropLists(
+                      scrollController: _kanbanHScroll,
+                      axis: Axis.horizontal,
+                      /// Обязательно для горизонтального режима: в пакете `listPadding!` (см. drag_and_drop_list.dart ~105).
+                      listPadding: EdgeInsets.zero,
+                      listWidth: _kanbanColumnWidth,
+                      listDivider: const SizedBox(width: 8),
+                      listDividerOnLastChild: false,
+                      lastListTargetSize: 48,
+                      /// Невидимая цель Draggable; видимая иконка — в [_KanbanTaskCard] (отступ 16 от краёв).
+                      itemDragHandle: _buildInvisibleDragHandle(theme),
+                      /// При наличии [itemDragHandle] перетаскивание идёт с ручки; значение почти не используется.
+                      itemDragOnLongPress: true,
+                      listDragOnLongPress: true,
+                      removeTopPadding: true,
+                      onItemReorder: (oldItemIndex, oldListIndex, newItemIndex, newListIndex) {
+                        unawaited(
+                          store.reorderTaskAfterDrag(
+                            oldItemIndex: oldItemIndex,
+                            oldListIndex: oldListIndex,
+                            newItemIndex: newItemIndex,
+                            newListIndex: newListIndex,
                           ),
                         );
                       },
+                      onListReorder: store.reorderBoardColumns,
+                      children: [
+                        for (var listIndex = 0; listIndex < columns.length; listIndex++)
+                          _buildKanbanDragColumn(
+                            theme: theme,
+                            column: columns[listIndex],
+                            listIndex: listIndex,
+                          ),
+                      ],
                     ),
                   ),
                 ),
@@ -115,66 +120,92 @@ class _KanbanFeedWebPageState extends BasePageState<KanbanFeedWebPage, KanbanFee
       ),
     );
   }
-}
 
-class _ColumnBlock extends StatelessWidget {
-  const _ColumnBlock({
-    required this.columnTint,
-    required this.title,
-    required this.tasks,
-    required this.onSaveTaskName,
-  });
+  Color _columnBackgroundColor(int columnIndex) =>
+      AppColors.kanbanColumnTints[columnIndex % AppColors.kanbanColumnTints.length];
 
-  final Color columnTint;
-  final String title;
-  final List<Task> tasks;
-  final Future<void> Function(Task task, String newName) onSaveTaskName;
+  /// [context] — из [State], не из замыкания [Observer]; перед диалогом проверяем [mounted].
+  void _openEditTaskDialog(KanbanBoardCardUi card) {
+    if (!mounted) return;
+    _showEditTaskNameDialog(
+      context,
+      initialName: card.name,
+      onSave: (name) => store.updateTaskName(card.indicatorToMoId, name),
+    );
+  }
 
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 4),
-      clipBehavior: Clip.antiAlias,
-      color: columnTint,
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: theme.colorScheme.outlineVariant.withValues(alpha: 0.5)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-            child: Text(
-              title,
-              style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-            ),
+  DragAndDropList _buildKanbanDragColumn({
+    required ThemeData theme,
+    required KanbanBoardColumnUi column,
+    required int listIndex,
+  }) {
+    final tint = _columnBackgroundColor(listIndex);
+    return DragAndDropList(
+      key: ValueKey(column.parentId),
+      header: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+        child: Text(
+          column.title,
+          style: theme.textTheme.titleSmall?.copyWith(
+            fontWeight: FontWeight.w600,
           ),
-          Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
-              itemCount: tasks.length,
-              itemBuilder: (context, i) {
-                final t = tasks[i];
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: _KanbanTaskCard(
-                    task: t,
-                    theme: theme,
-                    columnTint: columnTint,
-                    onEdit: () => _showEditTaskNameDialog(
-                      context,
-                      t,
-                      (name) => onSaveTaskName(t, name),
-                    ),
-                  ),
-                );
-              },
-            ),
+        ),
+      ),
+      contentsWhenEmpty: const Padding(
+        padding: EdgeInsets.all(12),
+        child: Text(
+          'Пусто',
+          style: TextStyle(fontStyle: FontStyle.italic),
+        ),
+      ),
+      decoration: BoxDecoration(
+        color: tint,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: theme.colorScheme.outlineVariant.withValues(alpha: 0.5),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.12),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
           ),
         ],
+      ),
+      children: [
+        for (final task in column.cards)
+          DragAndDropItem(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: _KanbanTaskCard(
+                card: task,
+                columnTint: tint,
+                onEdit: () => _openEditTaskDialog(task),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  /// Одна конфигурация на билд; цвет иконки под невидимой целью не важен.
+  DragHandle _buildInvisibleDragHandle(ThemeData theme) {
+    return DragHandle(
+      onLeft: false,
+      verticalAlignment: DragHandleVerticalAlignment.bottom,
+      child: Padding(
+        padding: const EdgeInsets.only(right: 16, bottom: 16),
+        child: Tooltip(
+          message: 'Перетащите в другую колонку или выше/ниже в этой колонке',
+          child: Opacity(
+            opacity: 0,
+            child: Icon(
+              Icons.drag_handle,
+              size: 22,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -182,14 +213,12 @@ class _ColumnBlock extends StatelessWidget {
 
 class _KanbanTaskCard extends StatefulWidget {
   const _KanbanTaskCard({
-    required this.task,
-    required this.theme,
+    required this.card,
     required this.columnTint,
     required this.onEdit,
   });
 
-  final Task task;
-  final ThemeData theme;
+  final KanbanBoardCardUi card;
   final Color columnTint;
   final VoidCallback onEdit;
 
@@ -202,8 +231,8 @@ class _KanbanTaskCardState extends State<_KanbanTaskCard> {
 
   @override
   Widget build(BuildContext context) {
-    final t = widget.task;
-    final theme = widget.theme;
+    final card = widget.card;
+    final theme = Theme.of(context);
     final showEditOnHover = kIsWeb;
 
     final cardFill = Color.alphaBlend(
@@ -211,30 +240,28 @@ class _KanbanTaskCardState extends State<_KanbanTaskCard> {
       widget.columnTint,
     );
 
-    Widget content = Card(
+    final cardBody = Card(
       color: cardFill,
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(8),
         side: BorderSide(color: theme.colorScheme.outlineVariant.withValues(alpha: 0.65)),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 40),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Expanded(
-                  child: Text(t.name, style: theme.textTheme.bodyLarge),
-                ),
-                if (showEditOnHover)
-                  SizedBox(
-                    width: 40,
-                    child: Align(
-                      alignment: Alignment.topRight,
-                      child: AnimatedOpacity(
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(child: Text(card.name, style: theme.textTheme.bodyLarge)),
+                    if (showEditOnHover)
+                      AnimatedOpacity(
                         opacity: _hover ? 1 : 0,
                         duration: const Duration(milliseconds: 120),
                         curve: Curves.easeOut,
@@ -254,48 +281,107 @@ class _KanbanTaskCardState extends State<_KanbanTaskCard> {
                           ),
                         ),
                       ),
-                    ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Порядок: ${card.order}',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
+                ),
               ],
             ),
-            const SizedBox(height: 4),
-            Text(
-              'Порядок: ${t.order}',
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+          ),
+          if (showEditOnHover)
+            Positioned(
+              right: 16,
+              bottom: 16,
+              child: AnimatedOpacity(
+                opacity: _hover ? 1 : 0,
+                duration: const Duration(milliseconds: 120),
+                curve: Curves.easeOut,
+                child: IgnorePointer(
+                  ignoring: true,
+                  child: Tooltip(
+                    message:
+                        'Перетащите в другую колонку или выше/ниже в этой колонке',
+                    child: Icon(
+                      Icons.drag_handle,
+                      size: 22,
+                      color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.85),
+                    ),
+                  ),
+                ),
               ),
             ),
-          ],
-        ),
+        ],
       ),
     );
 
     if (!showEditOnHover) {
-      return content;
+      return cardBody;
     }
 
     return MouseRegion(
       onEnter: (_) => setState(() => _hover = true),
       onExit: (_) => setState(() => _hover = false),
-      child: content,
+      child: cardBody,
     );
   }
 }
 
 Future<void> _showEditTaskNameDialog(
-  BuildContext context,
-  Task task,
-  Future<void> Function(String newName) onSave,
-) async {
-  final controller = TextEditingController(text: task.name);
-  await showDialog<void>(
+  BuildContext context, {
+  required String initialName,
+  required Future<void> Function(String newName) onSave,
+}) {
+  return showDialog<void>(
     context: context,
-    builder: (ctx) => AlertDialog(
+    builder: (ctx) => _EditTaskNameDialogContent(
+      initialName: initialName,
+      onSave: onSave,
+    ),
+  );
+}
+
+/// Контроллер живёт в [State] и освобождается в [dispose] — не в функции показа диалога.
+class _EditTaskNameDialogContent extends StatefulWidget {
+  const _EditTaskNameDialogContent({
+    required this.initialName,
+    required this.onSave,
+  });
+
+  final String initialName;
+  final Future<void> Function(String newName) onSave;
+
+  @override
+  State<_EditTaskNameDialogContent> createState() => _EditTaskNameDialogContentState();
+}
+
+class _EditTaskNameDialogContentState extends State<_EditTaskNameDialogContent> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialName);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
       title: const Text('Редактировать название'),
       content: SizedBox(
         width: _editTaskNameDialogWidth,
         child: TextField(
-          controller: controller,
+          controller: _controller,
           autofocus: true,
           maxLines: 3,
           decoration: const InputDecoration(
@@ -306,21 +392,19 @@ Future<void> _showEditTaskNameDialog(
       ),
       actions: [
         TextButton(
-          onPressed: () => Navigator.of(ctx).pop(),
+          onPressed: () => Navigator.of(context).pop(),
           child: const Text('Отмена'),
         ),
         FilledButton(
           onPressed: () async {
-            final name = controller.text.trim();
+            final name = _controller.text.trim();
             if (name.isEmpty) return;
-            await onSave(name);
-            if (!ctx.mounted) return;
-            Navigator.of(ctx).pop();
+            widget.onSave(name);
+            Navigator.of(context).pop();
           },
           child: const Text('Сохранить'),
         ),
       ],
-    ),
-  );
-  controller.dispose();
+    );
+  }
 }

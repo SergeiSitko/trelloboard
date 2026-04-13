@@ -9,21 +9,21 @@ part of 'kanban_feed_store.dart';
 // ignore_for_file: non_constant_identifier_names, unnecessary_brace_in_string_interps, unnecessary_lambdas, prefer_expression_function_bodies, lines_longer_than_80_chars, avoid_as, avoid_annotating_with_dynamic, no_leading_underscores_for_local_identifiers
 
 mixin _$KanbanFeedStore on _KanbanFeedStore, Store {
-  late final _$columnTasksAtom = Atom(
-    name: '_KanbanFeedStore.columnTasks',
+  late final _$columnsAtom = Atom(
+    name: '_KanbanFeedStore.columns',
     context: context,
   );
 
   @override
-  Map<KanbanColumn, List<Task>>? get columnTasks {
-    _$columnTasksAtom.reportRead();
-    return super.columnTasks;
+  List<KanbanBoardColumnUi>? get columns {
+    _$columnsAtom.reportRead();
+    return super.columns;
   }
 
   @override
-  set columnTasks(Map<KanbanColumn, List<Task>>? value) {
-    _$columnTasksAtom.reportWrite(value, super.columnTasks, () {
-      super.columnTasks = value;
+  set columns(List<KanbanBoardColumnUi>? value) {
+    _$columnsAtom.reportWrite(value, super.columns, () {
+      super.columns = value;
     });
   }
 
@@ -46,6 +46,28 @@ mixin _$KanbanFeedStore on _KanbanFeedStore, Store {
   Future<void> updateTaskName(int indicatorToMoId, String newName) {
     return _$updateTaskNameAsyncAction.run(
       () => super.updateTaskName(indicatorToMoId, newName),
+    );
+  }
+
+  late final _$reorderTaskAfterDragAsyncAction = AsyncAction(
+    '_KanbanFeedStore.reorderTaskAfterDrag',
+    context: context,
+  );
+
+  @override
+  Future<void> reorderTaskAfterDrag({
+    required int oldItemIndex,
+    required int oldListIndex,
+    required int newItemIndex,
+    required int newListIndex,
+  }) {
+    return _$reorderTaskAfterDragAsyncAction.run(
+      () => super.reorderTaskAfterDrag(
+        oldItemIndex: oldItemIndex,
+        oldListIndex: oldListIndex,
+        newItemIndex: newItemIndex,
+        newListIndex: newListIndex,
+      ),
     );
   }
 
@@ -81,10 +103,27 @@ mixin _$KanbanFeedStore on _KanbanFeedStore, Store {
     );
   }
 
+  late final _$_KanbanFeedStoreActionController = ActionController(
+    name: '_KanbanFeedStore',
+    context: context,
+  );
+
+  @override
+  void reorderBoardColumns(int oldIndex, int newIndex) {
+    final _$actionInfo = _$_KanbanFeedStoreActionController.startAction(
+      name: '_KanbanFeedStore.reorderBoardColumns',
+    );
+    try {
+      return super.reorderBoardColumns(oldIndex, newIndex);
+    } finally {
+      _$_KanbanFeedStoreActionController.endAction(_$actionInfo);
+    }
+  }
+
   @override
   String toString() {
     return '''
-columnTasks: ${columnTasks}
+columns: ${columns}
     ''';
   }
 }

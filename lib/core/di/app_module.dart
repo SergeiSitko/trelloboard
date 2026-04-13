@@ -10,6 +10,7 @@ import 'package:kanbanboard/features/kanban/data/mappers/mo_indicators_mapper.da
 import 'package:kanbanboard/features/kanban/data/repositories/task_repository_impl.dart';
 import 'package:kanbanboard/features/kanban/domain/repositories/task_repository.dart';
 import 'package:kanbanboard/features/kanban/domain/use_cases/load_kanban_use_case.dart';
+import 'package:kanbanboard/features/kanban/presentation/mappers/kanban_board_ui_mapper.dart';
 import 'package:kanbanboard/features/kanban/presentation/stores/kanban_feed_store.dart';
 
 final getIt = GetIt.instance;
@@ -43,10 +44,14 @@ class AppModule {
     getIt.registerFactory<LoadKanbanUseCase>(
       () => LoadKanbanUseCase(getIt<TaskRepository>()),
     );
+    getIt.registerLazySingleton<KanbanBoardUiMapper>(
+      () => const KanbanBoardUiMapper(),
+    );
     getIt.registerFactory<KanbanFeedStore>(
       () => KanbanFeedStore(
         getIt<LoadKanbanUseCase>(),
         getIt<TaskRepository>(),
+        getIt<KanbanBoardUiMapper>(),
       ),
     );
   }
