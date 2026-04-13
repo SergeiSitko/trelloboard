@@ -80,13 +80,13 @@ class TaskRepositoryImpl implements TaskRepository {
     final row = rows[idx];
 
     try {
-      final dto = await _taskRemoteRepository.saveIndicatorInstanceField(
-        query: _query,
-        indicatorToMoId: indicatorToMoId,
-        fields: [(IndicatorInstanceFieldNames.name, name)],
-      );
-      if (dto.messages.hasServerError) {
-        final text = (dto.messages.error ?? '').trim();
+    final saveResult = await _taskRemoteRepository.saveIndicatorInstanceField(
+      query: _query,
+      indicatorToMoId: indicatorToMoId,
+      fields: [(IndicatorInstanceFieldNames.name, name)],
+    );
+    if (saveResult.messages.hasServerError) {
+        final text = (saveResult.messages.error ?? '').trim();
         throw KanbanServerException(text.isEmpty ? null : text);
       }
     } on DioException catch (e) {
@@ -138,13 +138,13 @@ class TaskRepositoryImpl implements TaskRepository {
                 (IndicatorInstanceFieldNames.parentId, '${task.parentId}'),
                 (IndicatorInstanceFieldNames.order, '${task.order}'),
               ];
-    final dto = await _taskRemoteRepository.saveIndicatorInstanceField(
+    final saveResult = await _taskRemoteRepository.saveIndicatorInstanceField(
       query: _query,
       indicatorToMoId: task.indicatorToMoId,
       fields: fields,
     );
-    if (dto.messages.hasServerError) {
-      final text = (dto.messages.error ?? '').trim();
+    if (saveResult.messages.hasServerError) {
+      final text = (saveResult.messages.error ?? '').trim();
       throw KanbanServerException(text.isEmpty ? null : text);
     }
   }

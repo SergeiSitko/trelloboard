@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:kanbanboard/features/kanban/data/constants/indicators_api_paths.dart';
 import 'package:kanbanboard/features/kanban/data/constants/indicators_request_field_names.dart';
 import 'package:kanbanboard/features/kanban/data/models/dto/mo_indicators_response_dto.dart';
+import 'package:kanbanboard/features/kanban/data/models/dto/save_indicator_response_dto.dart';
 import 'package:kanbanboard/features/kanban/data/models/kanban_indicators_query.dart';
 import 'package:kanbanboard/features/kanban/domain/exceptions/network_exception.dart';
 
@@ -29,7 +30,7 @@ class TaskRemoteRepository {
     return MoIndicatorsResponseDto.fromJson(Map<String, dynamic>.from(body));
   }
 
-  Future<MoIndicatorsResponseDto> saveIndicatorInstanceField({
+  Future<SaveIndicatorResponseDto> saveIndicatorInstanceField({
     required KanbanIndicatorsQuery query,
     required int indicatorToMoId,
     required List<(String fieldName, String fieldValue)> fields,
@@ -62,7 +63,7 @@ class TaskRemoteRepository {
     if (body is! Map) {
       throw FormatException('save_indicator_instance_field: ожидался JSON-объект', body);
     }
-    return MoIndicatorsResponseDto.fromJson(Map<String, dynamic>.from(body));
+    return SaveIndicatorResponseDto.fromJson(Map<String, dynamic>.from(body));
   }
 }
 
